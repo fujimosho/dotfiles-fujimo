@@ -71,7 +71,13 @@
     enable = true;
     lfs.enable = true;
     settings.ghq.root = "${config.home.homeDirectory}/src";
-    includes = [ { path = "${config.xdg.configHome}/git/identity"; } ];
+    includes = [
+      { path = "${config.xdg.configHome}/git/identity"; }
+      {
+        condition = "gitdir:~/2nd-door/gl/";
+        path = "~/2nd-door/gl/.gitconfig-local";
+      }
+    ];
   };
 
   programs.gh = {
