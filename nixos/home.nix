@@ -71,7 +71,7 @@
     };
     oh-my-zsh = {
       enable = true;
-      theme = "robbyrussell";
+      theme = "terminalparty";
       plugins = [ "git" ];
     };
     initContent = lib.mkAfter ''
@@ -90,6 +90,7 @@
   programs.git = {
     enable = true;
     lfs.enable = true;
+    settings."oh-my-zsh".hide-info = 1;
     includes = [
       { path = "${config.xdg.configHome}/git/identity"; }
       {
