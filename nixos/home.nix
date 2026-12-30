@@ -15,7 +15,6 @@
     glab
     git-lfs
     jujutsu
-    ghq
     uv
     go
     gopls
@@ -70,7 +69,6 @@
   programs.git = {
     enable = true;
     lfs.enable = true;
-    settings.ghq.root = "${config.home.homeDirectory}/src";
     includes = [
       { path = "${config.xdg.configHome}/git/identity"; }
       {
