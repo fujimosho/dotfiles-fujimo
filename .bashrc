@@ -153,6 +153,14 @@ eval "$(fnm env --use-on-cd)"
 # elan (Lean version manager)
 . "$HOME/.elan/env"
 
+# fzf (git版 ~/.fzf を使用。Ctrl+R 履歴検索, Ctrl+T ファイル, Alt+C cd, **<Tab> 補完)
+if [ -d "$HOME/.fzf/bin" ]; then
+  export PATH="$HOME/.fzf/bin:$PATH"
+  export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border"
+  export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window=down:3:wrap"
+  eval "$(fzf --bash)"
+fi
+
 # tmux: ターミナル(tty)ごとに別セッションへ入る。必ず末尾に置く(exec で以降が読まれないため)
 if [[ $- == *i* ]] && [ -z "$TMUX" ]; then
   exec tmux new-session -A -s "$(tty | sed 's|^/dev/||; s|/|-|g')"
