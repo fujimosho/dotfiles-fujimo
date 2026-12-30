@@ -1,48 +1,17 @@
 {
   "workbench.colorTheme": "Dark+",
   "editor.wordWrap": "on",
-  "[python]": {
-    "editor.formatOnType": true,
-    "editor.defaultFormatter": "ms-python.black-formatter"
-  },
-  "workbench.editorAssociations": {
-    "*.csv": "gc-excelviewer-csv-editor"
-  },
   "explorer.confirmDelete": false,
   "editor.formatOnSave": true,
-  "workbench.iconTheme": "material-icon-theme",
   "terminal.integrated.profiles.windows": {
-    "PowerShell": {
-      "source": "PowerShell",
-      "icon": "terminal-powershell"
-    },
-    "Command Prompt": {
-      "path": [
-        "${env:windir}\\Sysnative\\cmd.exe",
-        "${env:windir}\\System32\\cmd.exe"
-      ],
-      "args": [],
-      "icon": "terminal-cmd"
-    },
-    "Git Bash": {
-      "source": "Git Bash"
-    },
     "Ubuntu (WSL)": {
       "path": "C:\\Windows\\System32\\wsl.exe",
       "args": ["-d", "Ubuntu"]
     }
   },
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "terminal.integrated.defaultProfile.windows": "Ubuntu (WSL)",
   "workbench.startupEditor": "none",
-  "extensions.experimental.affinity": {
-    "asvetliakov.vscode-neovim": 1
-  },
-  "files.trimTrailingWhitespaceInRegexAndStrings": false,
   "files.insertFinalNewline": true,
-  "editor.trimAutoWhitespace": true,
-  "diffEditor.ignoreTrimWhitespace": false,
-  "evidence.previewType": "internal",
   "git.openRepositoryInParentFolders": "never",
   "chatgpt.runCodexInWindowsSubsystemForLinux": true,
   "remote.autoForwardPortsSource": "hybrid",
