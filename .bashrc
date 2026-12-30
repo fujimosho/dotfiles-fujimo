@@ -153,7 +153,6 @@ eval "$(fnm env --use-on-cd)"
 # elan (Lean version manager)
 . "$HOME/.elan/env"
 
-# fzf (git版 ~/.fzf を使用。Ctrl+R 履歴検索, Ctrl+T ファイル, Alt+C cd, **<Tab> 補完)
 if [ -d "$HOME/.fzf/bin" ]; then
   export PATH="$HOME/.fzf/bin:$PATH"
   export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border"

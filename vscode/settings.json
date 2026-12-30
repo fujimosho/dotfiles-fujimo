@@ -46,9 +46,6 @@
   "git.openRepositoryInParentFolders": "never",
   "chatgpt.runCodexInWindowsSubsystemForLinux": true,
   "remote.autoForwardPortsSource": "hybrid",
-  // --- ターミナルフォーカス中は VS Code のショートカットをホワイトリスト方式にする ---
-  // 既定の commandsToSkipShell を全て "-" で外し、必要なものだけ VS Code 側で処理する。
-  // 通す: Ctrl+J(パネル開閉) / Ctrl+P / Ctrl+Shift+P / Ctrl+Shift+O / Ctrl+Shift+E,F,G,D / Ctrl+Shift+Enter / ペースト(Ctrl+V)
   "terminal.integrated.allowChords": false,
   "terminal.integrated.sendKeybindingsToShell": false,
   "terminal.integrated.commandsToSkipShell": [
@@ -63,7 +60,6 @@
     "workbench.action.terminal.paste",
     "workbench.action.toggleMaximizedPanel",
     "workbench.action.togglePanel",
-    // 以下: 既定リストの無効化
     "-workbench.action.terminal.clearSelection",
     "-workbench.action.terminal.clear",
     "-workbench.action.terminal.copyAndClearSelection",
