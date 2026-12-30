@@ -75,9 +75,11 @@
       plugins = [ "git" ];
     };
     initContent = lib.mkAfter ''
+      zstyle ':completion:*:-command-:*:commands' ignored-patterns '*.dll' '*.sys' '*.drv' '*.cpl' '*.ocx' '*.mui'
+
       if command -v wslpath >/dev/null 2>&1; then
         autoload -Uz add-zsh-hook
-        wsl_report_cwd() { printf '\e]9;9;%s\e\\' "$(wslpath -w "$PWD")" }
+        wsl_report_cwd() { [ -d "$PWD" ] && printf '\e]9;9;%s\e\\' "$(wslpath -w "$PWD")" }
         add-zsh-hook precmd wsl_report_cwd
       fi
 
