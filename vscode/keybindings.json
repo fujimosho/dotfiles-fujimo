@@ -6,5 +6,9 @@
     {
         "key": "ctrl+shift+e",
         "command": "workbench.view.explorer"
+    },
+    {
+        "key": "ctrl+shift+i",
+        "command": "-workbench.action.chat.openAgent"
     }
 ]
