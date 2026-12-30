@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   home.username = "nixos";
@@ -11,7 +11,7 @@
     tree
     unzip
     socat
-    gh
+    claude-code
     glab
     git-lfs
     jujutsu
@@ -65,6 +65,18 @@
         exec tmux new-session -A -s "$(tty | sed 's|^/dev/||; s|/|-|g')"
       fi
     '';
+  };
+
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+    settings.ghq.root = "${config.home.homeDirectory}/src";
+    includes = [ { path = "${config.xdg.configHome}/git/identity"; } ];
+  };
+
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
   };
 
   programs.fzf = {
