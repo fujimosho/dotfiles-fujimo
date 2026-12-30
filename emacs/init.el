@@ -1,3 +1,6 @@
 (auto-save-visited-mode 1)
 (setq auto-save-visited-interval 5)
 (global-auto-revert-mode 1)
+(setq auto-save-default nil)
+(setq make-backup-files nil)
+(setq create-lockfiles nil)
