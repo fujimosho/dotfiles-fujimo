@@ -1,22 +1,4 @@
-// 既定値を上書きするには、このファイル内にキー バインドを挿入します
 [
-    {
-        "key": "ctrl+shift+x",
-        "command": "chatgpt.sidebarView.focus"
-    },
-    {
-        "key": "ctrl+l",
-        "command": "chatgpt.addToThread"
-    },
-    {
-        "key": "ctrl+shift+alt+x",
-        "command": "chatgpt.implementTodo"
-    },
-    {
-        "key": "ctrl+shift+x",
-        "command": "-workbench.view.extensions",
-        "when": "viewContainer.workbench.view.extensions.enabled"
-    },
     {
         "key": "ctrl+k ctrl+shift+enter",
         "command": "workbench.action.toggleMaximizedPanel"
@@ -24,10 +6,5 @@
     {
         "key": "ctrl+shift+e",
         "command": "workbench.view.explorer"
-    },
-    {
-        "key": "ctrl+shift+enter",
-        "command": "workbench.action.toggleMaximizedPanel",
-        "when": "terminalFocus"
     }
 ]
