@@ -41,26 +41,47 @@
 
   services.ssh-agent.enable = true;
 
+  home.shellAliases = {
+    ls = "ls --color=auto";
+    grep = "grep --color=auto";
+    fgrep = "fgrep --color=auto";
+    egrep = "egrep --color=auto";
+    ll = "ls -alF";
+    la = "ls -A";
+    l = "ls -CF";
+  };
+
   programs.bash = {
     enable = true;
     historyControl = [ "ignoreboth" ];
     historySize = 1000;
     historyFileSize = 2000;
-    shellAliases = {
-      ls = "ls --color=auto";
-      grep = "grep --color=auto";
-      fgrep = "fgrep --color=auto";
-      egrep = "egrep --color=auto";
-      ll = "ls -alF";
-      la = "ls -A";
-      l = "ls -CF";
+  };
+
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    history = {
+      size = 1000;
+      save = 2000;
+      ignoreDups = true;
+      ignoreSpace = true;
     };
-    initExtra = lib.mkAfter ''
+    oh-my-zsh = {
+      enable = true;
+      theme = "robbyrussell";
+      plugins = [ "git" ];
+    };
+    initContent = lib.mkAfter ''
       if command -v wslpath >/dev/null 2>&1; then
-        PROMPT_COMMAND=''${PROMPT_COMMAND:+"$PROMPT_COMMAND ; "}'printf "\e]9;9;%s\e\\" "$(wslpath -w "$PWD")"'
+        autoload -Uz add-zsh-hook
+        wsl_report_cwd() { printf '\e]9;9;%s\e\\' "$(wslpath -w "$PWD")" }
+        add-zsh-hook precmd wsl_report_cwd
       fi
 
-      if [[ $- == *i* ]] && [ -z "$TMUX" ]; then
+      if [[ -o interactive ]] && [ -z "$TMUX" ]; then
         exec tmux new-session -A -s "$(tty | sed 's|^/dev/||; s|/|-|g')"
       fi
     '';
@@ -86,6 +107,7 @@
   programs.fzf = {
     enable = true;
     enableBashIntegration = true;
+    enableZshIntegration = true;
     defaultOptions = [ "--height=40%" "--layout=reverse" "--border" ];
     historyWidgetOptions = [ "--preview 'echo {}'" "--preview-window=down:3:wrap" ];
   };

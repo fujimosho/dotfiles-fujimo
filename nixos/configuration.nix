@@ -13,6 +13,9 @@
 
   programs.nix-ld.enable = true;
 
+  programs.zsh.enable = true;
+  users.users.nixos.shell = pkgs.zsh;
+
   environment.systemPackages = with pkgs; [
     git
     vim
