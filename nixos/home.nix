@@ -24,7 +24,7 @@
     bun
     rustup
     elan
-    emacs-nox
+    xsel
   ];
 
   home.sessionPath = [
@@ -76,10 +76,51 @@
 
   programs.tmux = {
     enable = true;
-    extraConfig = builtins.readFile ../tmux/.tmux.conf;
+    prefix = "C-a";
+    mouse = true;
+    keyMode = "vi";
+    terminal = "tmux-256color";
+    escapeTime = 10;
+    sensibleOnTop = false;
+    extraConfig = ''
+      bind -r k select-pane -U
+      bind -r j select-pane -D
+      bind -r h select-pane -L
+      bind -r l select-pane -R
+
+      setw -g window-status-format "#I:#W "
+      setw -g window-status-current-format "#[fg=colour254,bg=colour67] #I:#W"
+
+      setw -g monitor-activity off
+      set -g visual-activity off
+      set -g status-position top
+      set -g focus-events on
+
+      bind-key -T copy-mode-vi v send-keys -X begin-selection
+      bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
+      bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "xsel -bi"
+      bind-key -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "xsel -bi"
+
+      bind c new-window -c "#{pane_current_path}"
+      bind '"' split-window -v -c "#{pane_current_path}"
+      bind % split-window -h -c "#{pane_current_path}"
+
+      set -sa terminal-overrides ",xterm-256color:RGB"
+    '';
   };
 
-  home.file.".emacs.d/init.el".source = ../emacs/init.el;
+  programs.emacs = {
+    enable = true;
+    package = pkgs.emacs-nox;
+    extraConfig = ''
+      (auto-save-visited-mode 1)
+      (setq auto-save-visited-interval 5)
+      (global-auto-revert-mode 1)
+      (setq auto-save-default nil)
+      (setq make-backup-files nil)
+      (setq create-lockfiles nil)
+    '';
+  };
 
   programs.home-manager.enable = true;
 }
