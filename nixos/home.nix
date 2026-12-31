@@ -24,6 +24,19 @@
     rustup
     elan
     xsel
+    (writeShellScriptBin "code-wsl" ''
+      for sock in $(ls -t /run/user/"$(id -u)"/vscode-ipc-*.sock 2>/dev/null); do
+        ${socat}/bin/socat -u OPEN:/dev/null UNIX-CONNECT:"$sock" 2>/dev/null || continue
+        for cli in $(ls -t "$HOME"/.vscode-server/bin/*/bin/remote-cli/code 2>/dev/null); do
+          VSCODE_IPC_HOOK_CLI="$sock" exec "$cli" "$@"
+        done
+      done
+      for cli in /mnt/c/Users/*/AppData/Local/Programs/Microsoft\ VS\ Code/bin/code; do
+        [ -x "$cli" ] && exec "$cli" "$@"
+      done
+      echo "code-wsl: VS Code not found" >&2
+      exit 1
+    '')
   ];
 
   home.sessionPath = [
@@ -49,6 +62,7 @@
     ll = "ls -alF";
     la = "ls -A";
     l = "ls -CF";
+    code = "code-wsl";
   };
 
   programs.bash = {
