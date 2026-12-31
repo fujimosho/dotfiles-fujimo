@@ -115,6 +115,14 @@
     historyWidgetOptions = [ "--preview 'echo {}'" "--preview-window=down:3:wrap" ];
   };
 
+  programs.yazi = {
+    enable = true;
+    enableBashIntegration = true;
+    enableZshIntegration = true;
+  };
+
+  programs.lazygit.enable = true;
+
   programs.tmux = {
     enable = true;
     prefix = "C-a";
