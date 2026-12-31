@@ -133,6 +133,18 @@
     enable = true;
     enableBashIntegration = true;
     enableZshIntegration = true;
+    settings = {
+      opener.emacs = [
+        { run = "emacs %s"; desc = "emacs"; block = true; for = "unix"; }
+      ];
+      opener.markdown = [
+        { run = "code-wsl %s >/dev/null 2>&1 & \${EDITOR:-vi} %s"; desc = "code preview + $EDITOR"; block = true; for = "unix"; }
+      ];
+      open.prepend_rules = [
+        { url = "*.org"; use = [ "emacs" "edit" "reveal" ]; }
+        { url = "*.md"; use = [ "markdown" "edit" "reveal" ]; }
+      ];
+    };
   };
 
   programs.lazygit.enable = true;
